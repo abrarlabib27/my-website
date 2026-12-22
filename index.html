@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter for You</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root { --wine:#4b071b; --maroon:#690d2b; --rose:#a33b5d; --cream:#fff1e9; }
+* { box-sizing:border-box; }
+body {
+  margin:0; min-height:100vh; color:var(--cream);
+  font-family:'Hind Siliguri',sans-serif;
+  background:radial-gradient(ellipse at 50% 15%,#8b2948 0%,#5b0b27 42%,#260410 100%);
+  overflow-x:hidden;
+}
+.page { min-height:100vh; display:none; align-items:center; justify-content:center; padding:28px 16px; }
+.page.active { display:flex; }
+.panel {
+  width:min(540px,100%); padding:38px 28px; text-align:center;
+  border:1px solid rgba(255,230,220,.25); border-radius:24px;
+  background:rgba(38,3,14,.56); box-shadow:0 22px 70px #16010999;
+  backdrop-filter:blur(9px);
+}
+.dove { font-size:64px; display:inline-block; filter:drop-shadow(0 5px 12px #18000a88); animation:float 3s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0) rotate(-5deg)} 50%{transform:translateY(-12px) rotate(5deg)} }
+h1 { font-family:'Playfair Display',serif; font-size:clamp(28px,6vw,40px); margin:12px 0 8px; }
+.hint { font-size:18px; line-height:1.8; margin:18px 0 7px; }
+.small { color:#f2c8d2; font-size:15px; margin:8px 0 20px; }
+input {
+  width:100%; padding:15px 16px; border-radius:12px; border:1px solid #c87991;
+  background:#fff5f0; color:#4b071b; font-size:19px; text-align:center;
+  letter-spacing:5px; outline:none;
+}
+input:focus { box-shadow:0 0 0 3px #d58aa255; }
+button {
+  border:0; border-radius:12px; padding:13px 28px; margin-top:17px;
+  color:#fff5f0; background:linear-gradient(135deg,#a33b5d,#6b102e);
+  font-size:17px; font-family:inherit; cursor:pointer; box-shadow:0 8px 22px #17010a66;
+  transition:transform .2s,filter .2s;
+}
+button:hover { transform:translateY(-2px); filter:brightness(1.12); }
+#error { min-height:25px; color:#ffc0cb; margin:12px 0 0; }
+#letterPage { align-items:flex-start; }
+.letter-wrap { width:min(900px,100%); margin:18px auto; }
+.letter-top { text-align:center; margin-bottom:20px; }
+.letter {
+  color:#3b0a1b; background:#fff3eb; border:1px solid #e8c3c8;
+  border-radius:18px; padding:clamp(22px,5vw,48px);
+  box-shadow:0 20px 65px #17010a99; line-height:2; font-size:17px;
+  white-space:normal; overflow-wrap:anywhere;
+}
+.letter p { margin:0 0 18px; }
+.letter .closing { text-align:center; color:#8a2345; font-weight:600; margin-top:28px; }
+.back { display:block; margin:20px auto 0; background:#fff0e9; color:#650e2a; }
+.pigeon { position:fixed; pointer-events:none; opacity:.18; font-size:30px; animation:fly 17s linear infinite; }
+.p1 { top:12%; left:-50px; animation-delay:0s; }
+.p2 { top:70%; left:-50px; animation-delay:7s; font-size:22px; }
+@keyframes fly { from{transform:translateX(0) translateY(0)} to{transform:translateX(115vw) translateY(-35px)} }
+@media(max-width:480px) { .panel{padding:30px 20px}.letter{font-size:16px;line-height:1.9} }
+</style>
+</head>
+<body>
+<div class="pigeon p1">🕊️</div><div class="pigeon p2">🕊️</div>
+
+<main id="passwordPage" class="page active">
+  <section class="panel">
+    <div class="dove">🕊️</div>
+    <h1>A Little Letter</h1>
+    <p class="hint">AVT er main character er name likho shob boro haat er</p>
+    <p class="small">Please purotuku porio ❤️‍🩹</p>
+    <form id="unlockForm">
+      <input id="password" type="password" placeholder="PASSWORD" autocomplete="off" aria-label="Password">
+      <button type="submit">Open the letter</button>
+      <p id="error" role="alert"></p>
+    </form>
+  </section>
+</main>
+
+<main id="letterPage" class="page">
+  <div class="letter-wrap">
+    <div class="letter-top">
+      <div class="dove">🕊️</div>
+      <h1>একটি কথা, মন থেকে…</h1>
+      <p class="small">Please read till the end.</p>
+    </div>
+    <article class="letter">
+      <p>একটি ছেলে যখন আসলেই একটি মেয়ের মায়ায়, ভালোবাসা এবং প্রেমে পড়ে এবং ছেলেটি সারাদিন তাকে নিয়ে ভাবে, তাকে হারানোর ভয় করে, তাকে স্বপ্নে দেখে, তার ভালো লাগা গুলোকে Priority দেয়, তার জন্য নিজেকে change করে ফেলে যেন মেয়েটি ছেলেটির কথায় আর কষ্ট না পায় তখন তাকে ভালোবাসা বলে না তাকে বলে আসক্তি (Attachment)।</p>
+      <p>ভালোবাসা মানুষকে ,বোঝতে শেখায়, মেয়েটির খুশির জন্য তাকে ছেড়ে দিতে শেখায়। বলে না,<br>“ভালোবাসা এটা না যে শুধু প্রিয় মানুষটিকে আঁকড়ে রাখতে চায়, ভালোবাসা হচ্ছে সে যে আটকে রাখতে চায় না।”</p>
+      <p>কিন্তু, আসক্তি চায় প্রিয় মানুষটির সঙ্গ। শুধু তার সাথে থাকতে চায়, কথা বলতে চায়।সে সব কিছু করবে তার জন্য শুধু তার সাথে থাকার জন্য।</p>
+      <p>প্রেমে Move on করা যায়। ভালোবাসা ভুলে যাওয়া যায়।মায়া কাটানো যায়। কিন্তু আসক্তি। উত্তরটি হলো ‘না’। মানুষ একবার যখন আসক্ত হয়ে যায় তখন আসক্তি কাটানো যায় না। মানুষ কিন্তু আসক্ত একেবারে হয় না, মানুষ আস্তে আস্তে আসক্ত হয়। আমার মতে আসক্তি ৩ প্রকার। যথা—<br>১. অল্প আসক্তি<br>২. বেশি আসক্তি<br>৩. ভয়ঙ্কর আসক্তি</p>
+      <p>প্রথম দুই আসক্তির বড় উদাহরণ হলো নেশায় আসক্তি, খারাপ জিনিস  আসক্তি, কোনো কিছুতে আসক্তি। এগুলো মানুষকে তিলে তিলে ধ্বংস করে। প্রথমে কম কষ্ট শেষে বেশি কষ্ট। যে কষ্টে থাকতে না পেরে মানুষ পাগলামি করে।</p>
+      <p>এগুলো সচরাচর দেখা যায়। প্রথম দুই আসক্তি ছাড়া গেলেও ৩য় আসক্তি ছাড়া অসম্ভব। এটি মানুষকে তিলে তিলে মারে না। আবার কম কষ্ট থেকে বেশি কষ্টের দিকে নিয়ে যায় না। এটি একেবারে আঘাত হানে এবং মানুষটিকে Zombie বানিয়ে দেয়। এবং কষ্ট দেয় সর্বোচ্চ পর্যায়ের তাও প্রত্যেক দিন।</p>
+      <p>তুমি আমাকে বুঝতে শিখিয়েছ,<br>আমি বুঝতে শিখেছি।<br>তুমি আমাকে Caring শিখিয়েছ,<br>আমি শিখেছি<br>তুমি আমাকে রাগ ভাঙানো শিখিয়েছ,<br>আমি তা শিখেছি।<br>কিন্তু, কিভাবে আসক্তি ছাড়তে হয় তা শিখাওনি।</p>
+      <p>“Karma is real.” এটার প্রমাণ কাল পেলাম। 5 Dec এর করা ভুল আজকে effect করলো। যখনই ভাবি সব কিছু ঠিক হয়ে গেছে, তখনই সব কিছু উলট পালট হয়ে যায়।</p>
+      <p>অথবা সকিছু একটা হয়ে যায় এবং আমি সেই আগের জায়গায় চলে যাই এবং নতুন করে শুরু করতে হয়। তুমি Id activate করার পর ভেবেছিলাম এইবার কোনো উলটপালট। তুমি যেন Hurt না হও সব রকম চেষ্টা করেছি।</p>
+      <p>কিন্তু,<br>আমার Luck এত খারাপ যে দুই দিন ভালো থাকলে ৩ দিন থাকে না।</p>
+      <p>আমি শুধু msg দিয়েছিলাম Curisity র জন্য আর কিছু না সজীব কে এর পর আর দেই নি।তাও…..</p>
+      <p>I am sorry, আমি শুধু তোমার সাথে continuously কথা বলতে চেয়েছি।<br>
+      I am sorry, তুমি যখন late reply করতে আমার রাগ হতো।<br>
+      I am sorry, আমি তোমাকে অনেক irritate করেছি এবং msg দিয়ে disturb।<br>
+      I am sorry, আমি যতটুকু কথা বলতে চেয়েছিলাম maybe তুমি অতটুকু কথা বলতে চাওনি।<br>
+      I am sorry, আমি সব সময় তোমাকে নিয়ে ভাবতাম তাও আবার অনেক বেশি।<br>
+      I am sorry, আমি তোমার কথা রাখতে পারি না।</p>
+      <p>I know, আমি তোমাকে বার বার Hurt করি। তার জন্য আমাকে মন থেকে মাফ করে দিও। কিন্তু আমি তোমাকে Hurt করতে চাই নি। আমি তোমার সাথে ঝগড়া করতে পারি, কিন্তু তোমাকে ছেড়ে যেতে পারবো না। Cause, My love is like an Ocean with no limits.</p>
+      <p>আমি এইটা নিয়ে ভাবি না যে আমার তোমার উপর trust নেই। আমি ভাবি কারণ, আমি অন্যদের মতো Better না যে তোমার হতে পারবো। আমি এতো ভাবি কারণ আমার হারানোর ভয় আছে.</p>
+      <p>আমি all time mistake করি। কখনো কখনো আমার mistake গুলোতে তুমি Hurt হও।কখনও কখনও না শন সময় ।আমার intention তোমাকে Hurt করা না। কারণ তুমি আমার life এর সেই টুকরো যাকে আমি হারাতে চাই না। Ik Ik আমি তোমার জন্য Perfect না। But আমি Perfect হওয়ার try করি.</p>
+      <p>জানি না কোন দিন অভিমান ভাঙবে তোমার। আমার মোবাইলে আসা প্রত্যেকটি Notification এখন আমার Heartbeat বাড়ায়। ভাবি এইবার তোমার msg পাবো। এইবার তোমার msg পাবো। কিন্তু না তোমার msg আসে আসে না।</p>
+      <p>জানি না কোন দিন তোমার msg পাবো। Mobile এ ভেসে উঠবে Lamiya নামটি এবং msg টি হবে - Kemon Achen?</p>
+      <p class="closing">— শেষ পর্যন্ত পড়ার জন্য ধন্যবাদ। ❤️‍🩹</p>
+    </article>
+    <button class="back" type="button" id="backButton">← Back to first page</button>
+  </div>
+</main>
+
+<script>
+const form = document.getElementById('unlockForm');
+const passwordInput = document.getElementById('password');
+const errorText = document.getElementById('error');
+
+form.addEventListener('submit', function(event) {
+  event.preventDefault();
+  if (passwordInput.value.trim() === 'ABIR') {
+    document.getElementById('passwordPage').classList.remove('active');
+    document.getElementById('letterPage').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    errorText.textContent = 'Password ta thik hoyni. Abar try koro.';
+    passwordInput.value = '';
+    passwordInput.focus();
+  }
+});
+
+document.getElementById('backButton').addEventListener('click', function() {
+  document.getElementById('letterPage').classList.remove('active');
+  document.getElementById('passwordPage').classList.add('active');
+  errorText.textContent = '';
+  passwordInput.value = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
